@@ -1634,6 +1634,35 @@ a {
     color: #dc4444;
 }
 
+.bento-inquiry input:invalid:not(:placeholder-shown) {
+    border-color: #dc4444;
+}
+
+.bento-inquiry input:focus:invalid {
+    border-color: #dc4444;
+}
+
+
+.form-status {
+    display: none;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.form-status.success {
+    display: block;
+    color: #16a34a;
+}
+
+.form-status.error {
+    display: block;
+    color: #dc4444;
+}
+
+.inquiry-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
 
 /* ==========================================================================

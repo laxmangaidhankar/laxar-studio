@@ -731,7 +731,7 @@
         <i class="fa-regular fa-paper-plane"></i>
     </div>
 
-    <form id="projectInquiry" action="https://formsubmit.co/ajax/laxmangaidhankar44@gmail.com"
+    <form id="projectInquiry" action="https://formsubmit.co/laxmangaidhankar44@gmail.com"
           method="POST">
 
         <input type="hidden" name="_subject"
@@ -744,10 +744,15 @@
                placeholder="Your name"
                required>
 
-        <input type="email"
-               name="email"
-               placeholder="Your email address"
-               required>
+        <input
+    type="email"
+    name="email"
+    id="inquiryEmail"
+    placeholder="Your email address"
+    required
+    maxlength="254"
+    autocomplete="email"
+>
 
         <select name="project_type" required>
             <option value="" disabled selected>Project type</option>

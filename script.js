@@ -158,9 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         yearEl.textContent = new Date().getFullYear();
     }
 });
-
-
-// 7. Project Inquiry Form Submission
+// Project Inquiry Form
 const inquiryForm = document.getElementById('projectInquiry');
 
 if (inquiryForm) {
@@ -170,6 +168,17 @@ if (inquiryForm) {
         const button = inquiryForm.querySelector('.inquiry-submit');
         const buttonText = button.querySelector('span');
         const status = document.getElementById('formStatus');
+        const emailInput = inquiryForm.querySelector('[name="email"]');
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(emailInput.value.trim())) {
+            status.textContent = 'Please enter a valid email address.';
+            status.className = 'form-status error';
+            emailInput.focus();
+            return;
+        }
 
         button.disabled = true;
         buttonText.textContent = 'SENDING...';
@@ -180,13 +189,13 @@ if (inquiryForm) {
         try {
             const response = await fetch(inquiryForm.action, {
                 method: 'POST',
+                body: JSON.stringify(
+                    Object.fromEntries(new FormData(inquiryForm))
+                ),
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
-                },
-                body: JSON.stringify(
-                    Object.fromEntries(new FormData(inquiryForm))
-                )
+                }
             });
 
             const result = await response.json();
@@ -198,13 +207,12 @@ if (inquiryForm) {
             inquiryForm.reset();
 
             status.textContent = '✓ Your form is submitted. Thank you!';
-            status.classList.add('success');
+            status.className = 'form-status success';
 
         } catch (error) {
-            status.textContent = 'Unable to submit. Please try again.';
-            status.classList.add('error');
-
-            console.error('Inquiry submission error:', error);
+            status.textContent = 'Something went wrong. Please try again.';
+            status.className = 'form-status error';
+            console.error(error);
 
         } finally {
             button.disabled = false;
