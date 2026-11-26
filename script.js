@@ -160,16 +160,20 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 // Project Inquiry Form
 
+// 7. EmailJS Project Inquiry Form
+
 const inquiryForm = document.getElementById('projectInquiry');
 
 if (inquiryForm) {
+
     inquiryForm.addEventListener('submit', async (e) => {
+
         e.preventDefault();
 
-        const button = inquiryForm.querySelector('.inquiry-submit');
+        const button = document.getElementById('inquiryBtn');
         const buttonText = button.querySelector('span');
         const status = document.getElementById('formStatus');
-        const emailInput = inquiryForm.querySelector('[name="email"]');
+        const emailInput = document.getElementById('inquiryEmail');
 
         // Email validation
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -181,60 +185,58 @@ if (inquiryForm) {
             return;
         }
 
-        // Prevent duplicate submissions
+        if (!inquiryForm.checkValidity()) {
+            inquiryForm.reportValidity();
+            return;
+        }
+
         if (button.disabled) return;
-
-        const formData = new FormData(inquiryForm);
-
-        // Immediately show success message
-        status.textContent = '✓ Your form is submitted. Thank you!';
-        status.className = 'form-status success';
-
-        // Reset form immediately
-        inquiryForm.reset();
 
         button.disabled = true;
         buttonText.textContent = 'SENDING...';
 
-        // Send email in the background
+        status.textContent = '';
+        status.className = 'form-status';
+
         try {
-            const response = await fetch(inquiryForm.action, {
-                method: 'POST',
-                body: JSON.stringify(
-                    Object.fromEntries(formData.entries())
-                ),
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
+
+            const response = await emailjs.sendForm(
+                'service_s8dxu8l',
+                'template_ckjtc98',
+                inquiryForm,
+                {
+                    publicKey: 'NLiP357Z2P2ev8TEg'
                 }
-            });
+            );
 
-            const result = await response.json();
+            // EmailJS accepted the submission
+            if (response.status === 200) {
 
-            if (!response.ok ||
-                (result.success !== true && result.success !== 'true')) {
-                throw new Error('Email submission failed');
+                inquiryForm.reset();
+
+                status.textContent =
+                    '✓ Your form is submitted. Thank you!';
+
+                status.className = 'form-status success';
+
             }
-
-            // Email submission confirmed
-            buttonText.textContent = 'SENT ✓';
 
         } catch (error) {
-            console.error('Form submission error:', error);
 
-            // Correct the optimistic message if sending fails
+            console.error('EmailJS Error:', error);
+
             status.textContent =
-                '⚠ Your message could not be sent. Please try again.';
+                'Unable to send your inquiry. Please try again.';
+
             status.className = 'form-status error';
 
+        } finally {
+
+            button.disabled = false;
             buttonText.textContent = 'SEND INQUIRY';
 
-        } finally {
-            button.disabled = false;
-
-            if (buttonText.textContent === 'SENDING...') {
-                buttonText.textContent = 'SEND INQUIRY';
-            }
         }
+
     });
+
 }
