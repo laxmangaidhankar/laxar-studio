@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Arya Freelancers — Full-Stack &amp; Backend Engineering Studio</title>
+    <meta name="description"
+        content="Arya Freelancers is a backend-focused full-stack development studio building scalable MVPs, REST APIs, real-time apps, and secure web software for clients worldwide." />
+    <meta name="theme-color" content="#fafafa" />
+
+    <link rel="icon" href="logo.webp" type="image/png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- TOP FLOATING CONTROLS -->
+    <button id="theme-toggle-btn" class="floating-ctrl floating-left" type="button" aria-label="Toggle theme"
+        title="Toggle Dark / Light Theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </button>
+
+    <button id="menu-toggle-btn" class="floating-ctrl floating-right" type="button" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="slide-menu">
+        <span class="hamburger-lines">
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+
+    <!-- RIGHT SLIDE-OUT MENU DRAWER -->
+    <div class="menu-overlay" id="slide-menu" aria-hidden="true">
+        <div class="menu-backdrop" id="menu-backdrop"></div>
+        <aside class="menu-drawer">
+            <div class="menu-drawer-top">
+                <span class="brand-mark">ARYA<span>.</span></span>
+                <button class="close-drawer-btn" id="close-menu-btn" type="button" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="menu-nav" aria-label="Section navigation">
+                <a href="#home" class="drawer-link"><span>HOME</span><span class="idx">01</span></a>
+                <a href="#expertise" class="drawer-link"><span>SERVICES</span><span class="idx">02</span></a>
+                <a href="#projects" class="drawer-link"><span>PORTFOLIO</span><span class="idx">03</span></a>
+                <a href="#skills" class="drawer-link"><span>TECH STACK</span><span class="idx">04</span></a>
+                <a href="#journey" class="drawer-link"><span>PROCESS &amp; WINS</span><span class="idx">05</span></a>
+                <a href="#contact" class="drawer-link"><span>CONTACT</span><span class="idx">06</span></a>
+            </nav>
+
+            <div class="menu-drawer-bottom">
+                <a href="#contact" class="btn-mono-solid full-w drawer-cta">
+                    <i class="fa-regular fa-paper-plane"></i> Start a Project
+                </a>
+                <div class="drawer-socials">
+                    <a href="https://github.com/laxmangaidhankar" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/laxmangaidhankar/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:laxmangaidhankar44@gmail.com" aria-label="Email"><i
+                            class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <main>
+
+        <!-- ===================================================================
+             01. HERO SECTION (Orbital Tech Rings + Cycling Giant Role)
+             =================================================================== -->
+        <section id="home" class="hero-section">
+
+            <!-- Concentric Rotating Orbital Tech Rings -->
+            <div class="orbit-stage" aria-hidden="true">
+                <div class="orbit-ring ring-outer">
+                    <div class="orbit-icon pos-1" title="Node.js"><i class="fa-brands fa-node-js"></i></div>
+                    <div class="orbit-icon pos-2" title="JavaScript"><i class="fa-brands fa-js"></i></div>
+                    <div class="orbit-icon pos-3" title="AWS"><i class="fa-brands fa-aws"></i></div>
+                    <div class="orbit-icon pos-4" title="Python"><i class="fa-brands fa-python"></i></div>
+                </div>
+                <div class="orbit-ring ring-mid">
+                    <div class="orbit-icon pos-1" title="React"><i class="fa-brands fa-react"></i></div>
+                    <div class="orbit-icon pos-2" title="Database"><i class="fa-solid fa-database"></i></div>
+                    <div class="orbit-icon pos-3" title="GitHub"><i class="fa-brands fa-github"></i></div>
+                    <div class="orbit-icon pos-4" title="Java"><i class="fa-brands fa-java"></i></div>
+                </div>
+                <div class="orbit-ring ring-inner">
+                    <div class="orbit-icon pos-1" title="Security"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="orbit-icon pos-2" title="HTML5"><i class="fa-brands fa-html5"></i></div>
+                    <div class="orbit-icon pos-3" title="Terminal"><i class="fa-solid fa-terminal"></i></div>
+                </div>
+            </div>
+
+            <!-- Centered Hero Content -->
+            <div class="hero-center">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>ACCEPTING CLIENT PROJECTS</span>
+                </div>
+
+                <p class="hero-intro">Welcome to Arya Freelancers — Your Full-Stack Engineering</p>
+
+                <h1 class="hero-giant-role" id="cycling-role">STUDIO</h1>
+
+                <p class="hero-summary">
+                    We design and engineer scalable web applications, resilient backend APIs, and custom SaaS MVPs for
+                    startups and growing businesses. From system architecture to production launch, we ship software
+                    that works, scales, and lasts.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-mono-solid">
+                        <i class="fa-regular fa-envelope"></i> Book a Free Call
+                    </a>
+                    <a href="#projects" class="btn-mono-outline">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Our Work
+                    </a>
+                    <a href="https://www.linkedin.com/in/laxmangaidhankar/" target="_blank" rel="noopener noreferrer"
+                        class="btn-icon-sq" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/laxmangaidhankar" target="_blank" rel="noopener noreferrer"
+                        class="btn-icon-sq" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================
+             02. WHAT WE DELIVER (3-Column Freelance Services)
+             =================================================================== -->
+        <section id="expertise" class="section-wrap">
+            <div class="section-split-head">
+                <div>
+                    <span class="eyebrow-line">OUR SERVICES</span>
+                    <h2 class="section-h2">WHAT WE<br />DELIVER</h2>
+                </div>
+                <p class="section-lead">
+                    End-to-end freelance engineering tailored for founders, startups, and teams who need fast delivery
+                    without compromising code quality or security.
+                </p>
+            </div>
+
+            <div class="offering-grid">
+                <article class="offering-card bracket-card">
+                    <div class="offering-graphic">
+                        <svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="16" y="14" width="52" height="44" rx="3" />
+                            <rect x="52" y="24" width="52" height="36" rx="3" fill="var(--bg-card)" />
+                            <line x1="60" y1="34" x2="96" y2="34" />
+                            <line x1="60" y1="42" x2="86" y2="42" />
+                            <line x1="60" y1="50" x2="78" y2="50" />
+                        </svg>
+                    </div>
+                    <h3>Full-Stack MVP Builds</h3>
+                    <p>
+                        Taking your product from idea and schema design to a fast, responsive React + Node.js web
+                        application ready for early users and investors.
+                    </p>
+                    <span class="offering-num">01</span>
+                </article>
+
+                <article class="offering-card bracket-card">
+                    <div class="offering-graphic">
+                        <svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="20" y="10" width="80" height="52" rx="4" />
+                            <line x1="20" y1="22" x2="100" y2="22" />
+                            <circle cx="28" cy="16" r="1.5" fill="currentColor" />
+                            <circle cx="34" cy="16" r="1.5" fill="currentColor" />
+                            <path d="M36 36 L44 42 L36 48" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="50" y1="48" x2="68" y2="48" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3>Backend &amp; API Systems</h3>
+                    <p>
+                        Production REST APIs, role-based auth, PostgreSQL/MongoDB modeling, Redis caching, and reliable
+                        third-party integrations built to scale.
+                    </p>
+                    <span class="offering-num">02</span>
+                </article>
+
+                <article class="offering-card bracket-card">
+                    <div class="offering-graphic">
+                        <svg viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M60 12 L92 24 V40 C92 53 77 61 60 65 C43 61 28 53 28 40 V24 L60 12 Z" />
+                            <rect x="49" y="34" width="22" height="16" rx="2" />
+                            <path d="M54 34 V29 C54 25.5 66 25.5 66 29 V34" />
+                        </svg>
+                    </div>
+                    <h3>Security &amp; Real-Time Apps</h3>
+                    <p>
+                        Zero-knowledge encryption (AES-256-GCM, ECDH), Socket.IO live collaboration, AWS S3 pipelines,
+                        and high-concurrency workflows.
+                    </p>
+                    <span class="offering-num">03</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             03. FEATURED WORK (One-at-a-Time Scroll Showcase · 4 Projects)
+             =================================================================== -->
+        <section id="projects" class="projects-scroll-section">
+            <div class="projects-sticky-stage">
+                <div class="section-wrap projects-stage-inner">
+                    <div class="section-split-head compact-head">
+                        <div>
+                            <span class="eyebrow-line">CASE STUDIES</span>
+                            <h2 class="section-h2">FEATURED<br />WORK</h2>
+                        </div>
+                        <div class="projects-head-right">
+                           
+                            <div class="proj-nav-controls">
+                                <button id="proj-prev" class="btn-icon-sq" type="button" aria-label="Previous project">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                                <div class="proj-dots" role="tablist" aria-label="Project selector">
+                                    <button class="proj-dot active" data-index="0" type="button" aria-label="Project 1">01</button>
+                                    <button class="proj-dot" data-index="1" type="button" aria-label="Project 2">02</button>
+                                    <button class="proj-dot" data-index="2" type="button" aria-label="Project 3">03</button>
+                                    <button class="proj-dot" data-index="3" type="button" aria-label="Project 4">04</button>
+                                </div>
+                                <button id="proj-next" class="btn-icon-sq" type="button" aria-label="Next project">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="projects-viewport">
+
+                        <!-- Project 01: WhisperShare -->
+                        <article class="project-showcase project-slide active" data-index="0">
+                            <div class="project-info">
+                                <span class="project-sub">Zero-Knowledge SaaS Architecture · Studio Flagship</span>
+                                <h3 class="project-name">WHISPERSHARE</h3>
+                                <p class="project-copy">
+                                    An end-to-end encrypted, room-based file-sharing platform built for frictionless,
+                                    account-free security. Users share multiple files through unique Room IDs and Access
+                                    Keys with browser-side AES-256-GCM encryption, AWS S3 encrypted storage, and
+                                    Redis-backed ephemeral rooms—ensuring plaintext files never touch the server.
+                                </p>
+                                <div class="project-pills">
+                                    <span>React.js</span><span>Node.js</span><span>Express.js</span>
+                                    <span>PostgreSQL</span><span>Redis</span><span>AWS S3</span>
+                                    <span>AES-256-GCM</span><span>Web Crypto API</span>
+                                </div>
+                                <div class="project-footer-row">
+                                    <div class="project-btns">
+                                        <a href="https://whisper-share.vercel.app" target="_blank"
+                                            rel="noopener noreferrer" class="btn-mono-solid sm">
+                                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                                        </a>
+                                        <a href="https://github.com/laxmangaidhankar/whisper-share" target="_blank"
+                                            rel="noopener noreferrer" class="btn-mono-outline sm">
+                                            <i class="fa-brands fa-github"></i> View Code
+                                        </a>
+                                    </div>
+                                    <span class="project-counter">01<sub>/04</sub></span>
+                                </div>
+                            </div>
+
+                            <div class="project-mockup bracket-card">
+    <div class="mockup-bar">
+        <div class="mockup-dots">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="mockup-url">whispershare.vercel.app</div>
+    </div>
+
+    <div class="mockup-image">
+        <img src="images/whisper-share.png" alt="WhisperShare Project Preview">
+    </div>
+</div>
+                        </article>
+
+                        <!-- Project 02: SafeHouse -->
+                        <article class="project-showcase project-slide" data-index="1">
+                            <div class="project-info">
+                                <span class="project-sub">Real-Time Security Platform · Production Deployment</span>
+                                <h3 class="project-name">SAFEHOUSE</h3>
+                                <p class="project-copy">
+                                    A real-time encrypted secret-sharing platform for developer teams to exchange
+                                    environment variables and sensitive credentials safely. Features ECDH P-256 key
+                                    exchange, client-side AES-256-GCM encryption, Socket.IO live sync, and Redis
+                                    auto-expiring storage.
+                                </p>
+                                <div class="project-pills">
+                                    <span>React</span><span>Node.js</span><span>Express.js</span>
+                                    <span>MongoDB</span><span>Redis</span><span>Socket.IO</span>
+                                    <span>ECDH P-256</span><span>AES-256-GCM</span><span>JWT</span>
+                                </div>
+                                <div class="project-footer-row">
+                                    <div class="project-btns">
+                                        <a href="https://safehouse-sigma.vercel.app/" target="_blank"
+                                            rel="noopener noreferrer" class="btn-mono-solid sm">
+                                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                                        </a>
+                                        <a href="https://github.com/laxmangaidhankar/ciphervault" target="_blank"
+                                            rel="noopener noreferrer" class="btn-mono-outline sm">
+                                            <i class="fa-brands fa-github"></i> View Code
+                                        </a>
+                                    </div>
+                                    <span class="project-counter">02<sub>/04</sub></span>
+                                </div>
+                            </div>
+
+                            
+                            <div class="project-mockup bracket-card">
+    <div class="mockup-bar">
+        <div class="mockup-dots">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="mockup-url">safehouse-sigma.vercel.app</div>
+    </div>
+
+    <div class="mockup-image">
+        <img src="images/safe-house.png" alt="SafeHouse Project Preview">
+    </div>
+</div>
+                        </article>
+
+                        <!-- Project 03: IndiaStack Digital Queue -->
+                        <article class="project-showcase project-slide" data-index="2">
+                            <div class="project-info">
+                                <span class="project-sub">1st Place Winner · Build for Billions (NITK)</span>
+                                <h3 class="project-name">INDIASTACK QUEUE</h3>
+                                <p class="project-copy">
+                                    A resilient public digital infrastructure solution built with Team MarathaMinds that
+                                    won 1st Place at Build for Billions. Engineered high-throughput REST APIs, strict
+                                    concurrency controls, and real-time backend queues integrated with IndiaStack
+                                    primitives.
+                                </p>
+                                <div class="project-pills">
+                                    <span>Node.js</span><span>Express.js</span><span>IndiaStack APIs</span>
+                                    <span>Redis Queues</span><span>PostgreSQL</span><span>Concurrency</span>
+                                </div>
+                                <div class="project-footer-row">
+                                    <div class="project-btns">
+                                        <a href="https://github.com/laxmangaidhankar" target="_blank"
+                                            rel="noopener noreferrer" class="btn-mono-outline sm">
+                                            <i class="fa-brands fa-github"></i> View Profile
+                                        </a>
+                                    </div>
+                                    <span class="project-counter">03<sub>/04</sub></span>
+                                </div>
+                            </div>
+
+                            <div class="project-mockup bracket-card">
+                                <div class="mockup-bar">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <div class="mockup-url">indiastack-queue.internal/gateway</div>
+                                </div>
+                                <div class="mockup-body">
+                                    <div class="mock-pill">1ST PLACE · NITK HACKATHON</div>
+                                    <h4>IndiaStack Queue</h4>
+                                    <p>Public Digital Infrastructure · Concurrency &amp; Queue Engine</p>
+                                    <div class="mock-grid">
+                                        <div class="mock-box">
+                                            <span class="mk-k">ARCHITECTURE</span>
+                                            <span class="mk-v">Real-Time Queues</span>
+                                        </div>
+                                        <div class="mock-box">
+                                            <span class="mk-k">RECOGNITION</span>
+                                            <span class="mk-v">1st Place Winner</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 04: SustainPulse -->
+                        <article class="project-showcase project-slide" data-index="3">
+                            <div class="project-info">
+                                <span class="project-sub">Top 33 / 150+ Teams · Dimension X 2026 (GDG)</span>
+                                <h3 class="project-name">SUSTAINPULSE</h3>
+                                <p class="project-copy">
+                                    A data-driven sustainability &amp; resource telemetry platform engineered for live
+                                    environmental metrics aggregation. Streams real-time sensor and resource usage data
+                                    into clean visual dashboards with automated threshold alerts.
+                                </p>
+                                <div class="project-pills">
+                                    <span>React</span><span>Node.js</span><span>REST APIs</span>
+                                    <span>MongoDB</span><span>Telemetry</span><span>Aggregation</span>
+                                </div>
+                                <div class="project-footer-row">
+                                    <div class="project-btns">
+                                        <a href="https://github.com/laxmangaidhankar" target="_blank"
+                                            rel="noopener noreferrer" class="btn-mono-outline sm">
+                                            <i class="fa-brands fa-github"></i> View Profile
+                                        </a>
+                                    </div>
+                                    <span class="project-counter">04<sub>/04</sub></span>
+                                </div>
+                            </div>
+
+                            <div class="project-mockup bracket-card">
+                                <div class="mockup-bar">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <div class="mockup-url">sustainpulse.telemetry/dashboard</div>
+                                </div>
+                                <div class="mockup-body dark-preview">
+                                    <div class="mock-pill">TOP 33 · DIMENSION X 2026</div>
+                                    <h4>SustainPulse Telemetry</h4>
+                                    <p>Real-Time Resource Metrics · Aggregation Pipeline</p>
+                                    <div class="mock-grid">
+                                        <div class="mock-box">
+                                            <span class="mk-k">PIPELINE</span>
+                                            <span class="mk-v">Live Aggregation</span>
+                                        </div>
+                                        <div class="mock-box">
+                                            <span class="mk-k">TRACK</span>
+                                            <span class="mk-v">Sustainability</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             04. TECH STACK (TECHNOLOGIES WE USE — Monochrome Icon Matrix)
+             =================================================================== -->
+        <section id="skills" class="section-wrap">
+            <div class="section-split-head">
+                <div>
+                    <span class="eyebrow-line">OUR STACK</span>
+                    <h2 class="section-h2">TECHNOLOGIES<br />WE USE</h2>
+                </div>
+                <p class="section-lead">
+                    Battle-tested frameworks, databases, and cloud primitives chosen for long-term maintainability and
+                    fast client delivery.
+                </p>
+            </div>
+
+            <div class="tech-matrix">
+                <div class="tech-tile" title="Java"><i class="fa-brands fa-java"></i><span>Java</span></div>
+                <div class="tech-tile" title="JavaScript"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+                <div class="tech-tile" title="Python"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tech-tile" title="Node.js"><i class="fa-brands fa-node-js"></i><span>Node.js</span></div>
+                <div class="tech-tile" title="Express.js"><span class="mono-glyph">ex</span><span>Express.js</span></div>
+                <div class="tech-tile" title="React"><i class="fa-brands fa-react"></i><span>React</span></div>
+                <div class="tech-tile" title="PostgreSQL"><i class="fa-solid fa-database"></i><span>PostgreSQL</span></div>
+                <div class="tech-tile" title="MongoDB"><i class="fa-solid fa-leaf"></i><span>MongoDB</span></div>
+                <div class="tech-tile" title="Redis"><i class="fa-solid fa-bolt"></i><span>Redis</span></div>
+                <div class="tech-tile" title="AWS S3"><i class="fa-brands fa-aws"></i><span>AWS S3</span></div>
+                <div class="tech-tile" title="Socket.IO"><i class="fa-solid fa-plug"></i><span>Socket.IO</span></div>
+                <div class="tech-tile" title="Tailwind CSS"><i class="fa-solid fa-wind"></i><span>Tailwind</span></div>
+                <div class="tech-tile" title="HTML5"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
+                <div class="tech-tile" title="CSS3"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
+                <div class="tech-tile" title="JWT & Auth"><i class="fa-solid fa-key"></i><span>JWT Auth</span></div>
+                <div class="tech-tile" title="Web Crypto / AES-256"><i class="fa-solid fa-shield-halved"></i><span>AES-256</span></div>
+                <div class="tech-tile" title="Git"><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
+                <div class="tech-tile" title="GitHub"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                <div class="tech-tile" title="Postman"><i class="fa-solid fa-paper-plane"></i><span>Postman</span></div>
+                <div class="tech-tile" title="REST APIs"><i class="fa-solid fa-server"></i><span>REST APIs</span></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             05. JOURNEY SWITCHER (OUR PROCESS | TRACK RECORD)
+             =================================================================== -->
+        <section id="journey" class="section-wrap">
+
+            <div class="journey-switcher-wrap">
+                <div class="journey-switcher" role="tablist" aria-label="Studio details">
+                    <button class="switch-tab active" data-target="panel-process" type="button" role="tab"
+                        aria-selected="true">OUR PROCESS</button>
+                    <button class="switch-tab" data-target="panel-track-record" type="button" role="tab"
+                        aria-selected="false">TRACK RECORD</button>
+                </div>
+            </div>
+
+            <!-- Panel 1: Client Engagement Process -->
+            <div class="journey-panel active" id="panel-process">
+                <div class="section-split-head">
+                    <div>
+                        <span class="eyebrow-line">HOW WE WORK</span>
+                        <h2 class="section-h2">FROM IDEA<br />TO LAUNCH</h2>
+                    </div>
+                    <p class="section-lead">
+                        A transparent, milestone-driven workflow designed so clients always know what is being built,
+                        tested, and shipped.
+                    </p>
+                </div>
+
+                <div class="timeline-rows">
+                    <div class="tl-row">
+                        <div class="tl-date">Step 01</div>
+                        <div class="tl-card bracket-card">
+                            <div class="tl-card-head">
+                                <div>
+                                    <h3>Discovery &amp; System Architecture</h3>
+                                    <p class="tl-sub">Scope, Data Models &amp; Clear Milestones</p>
+                                </div>
+                                <span class="tl-badge solid">Week 1</span>
+                            </div>
+                            <ul class="tl-bullets">
+                                <li>We align on product goals, user flows, and technical requirements on a 15-min call.</li>
+                                <li>Deliver a clear database schema, API blueprint, and fixed-scope milestone timeline.</li>
+                            </ul>
+                            <div class="project-pills">
+                                <span>Technical Spec</span><span>DB Schema</span><span>Fixed Milestones</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row">
+                        <div class="tl-date">Step 02</div>
+                        <div class="tl-card bracket-card">
+                            <div class="tl-card-head">
+                                <div>
+                                    <h3>Iterative Full-Stack Sprints</h3>
+                                    <p class="tl-sub">Backend APIs, UI &amp; Weekly Staging Builds</p>
+                                </div>
+                                <span class="tl-badge solid">Build Phase</span>
+                            </div>
+                            <ul class="tl-bullets">
+                                <li>Clean, modular Node.js / Express backends paired with responsive React + Tailwind interfaces.</li>
+                                <li>Weekly staging links and async progress updates so you can test features as they ship.</li>
+                            </ul>
+                            <div class="project-pills">
+                                <span>Clean Code</span><span>Staging Previews</span><span>Auth &amp; Security</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row">
+                        <div class="tl-date">Step 03</div>
+                        <div class="tl-card bracket-card">
+                            <div class="tl-card-head">
+                                <div>
+                                    <h3>Deployment, QA &amp; Clean Handoff</h3>
+                                    <p class="tl-sub">Production Launch &amp; Full Ownership</p>
+                                </div>
+                                <span class="tl-badge">Launch</span>
+                            </div>
+                            <ul class="tl-bullets">
+                                <li>End-to-end testing, cloud deployment, and environment configuration.</li>
+                                <li>Full repository ownership, API documentation, and post-launch support.</li>
+                            </ul>
+                            <div class="project-pills">
+                                <span>Cloud Deploy</span><span>API Docs</span><span>100% IP Ownership</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Verified Engineering Track Record -->
+            <div class="journey-panel" id="panel-track-record">
+                <div class="section-split-head">
+                    <div>
+                        <span class="eyebrow-line">PROVEN CREDENTIALS</span>
+                        <h2 class="section-h2">AWARDS &amp;<br />RECOGNITION</h2>
+                    </div>
+                    <p class="section-lead">
+                        Led by Laxman Gaidhankar (PICT Pune · 93.83% Diploma in Computer Engg. · 350+ DSA Problems)
+                        with national hackathon wins.
+                    </p>
+                </div>
+
+                <div class="timeline-rows">
+                    <div class="tl-row">
+                        <div class="tl-date">Nov 2025</div>
+                        <div class="tl-card bracket-card">
+                            <div class="tl-card-head">
+                                <div>
+                                    <h3>Build for Billions — IndiaStack Hackathon</h3>
+                                    <p class="tl-sub">Team MarathaMinds · NITK</p>
+                                </div>
+                                <span class="tl-badge solid">1st Place Winner</span>
+                            </div>
+                            <ul class="tl-bullets">
+                                <li>Secured first place building a resilient public digital infrastructure solution with IndiaStack APIs and real-time backend queues.</li>
+                            </ul>
+                            <div class="project-pills">
+                                <span>IndiaStack APIs</span><span>Concurrency</span><span>High Throughput</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row">
+                        <div class="tl-date">Dec 2025</div>
+                        <div class="tl-card bracket-card">
+                            <div class="tl-card-head">
+                                <div>
+                                    <h3>Startup Smackdown Hackathon</h3>
+                                    <p class="tl-sub">Rapid MVP Development Track</p>
+                                </div>
+                                <span class="tl-badge">Top 12 / 163+ Teams</span>
+                            </div>
+                            <ul class="tl-bullets">
+                                <li>Selected into the Top 12 among 163+ teams after engineering and pitching a working full-stack MVP in a 36-hour sprint.</li>
+                            </ul>
+                            <div class="project-pills">
+                                <span>36-Hour MVP</span><span>Full-Stack</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row">
+                        <div class="tl-date">Dec 2025</div>
+                        <div class="tl-card bracket-card">
+                            <div class="tl-card-head">
+                                <div>
+                                    <h3>AWS &times; IIT Bombay ImpactX</h3>
+                                    <p class="tl-sub">Cloud Architecture &amp; Social Impact</p>
+                                </div>
+                                <span class="tl-badge">Top 100 / 900+ Teams</span>
+                            </div>
+                            <ul class="tl-bullets">
+                                <li>Recognized in the top tier out of 900+ teams nationwide for a cloud-native solution built on AWS primitives.</li>
+                            </ul>
+                            <div class="project-pills">
+                                <span>AWS Cloud</span><span>Scalable Design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row">
+                        <div class="tl-date">Jan 2026</div>
+                        <div class="tl-card bracket-card">
+                            <div class="tl-card-head">
+                                <div>
+                                    <h3>Dimension X 2026</h3>
+                                    <p class="tl-sub">GDG On Campus · Sustainability Track</p>
+                                </div>
+                                <span class="tl-badge">Top 33 / 150+ Teams</span>
+                            </div>
+                            <ul class="tl-bullets">
+                                <li>Top 33 among 150+ teams with a data-driven sustainability platform featuring real-time resource telemetry.</li>
+                            </ul>
+                            <div class="project-pills">
+                                <span>Real-Time Telemetry</span><span>Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================
+             06. BENTO CONTACT HUB (Client Inquiry Hub)
+             =================================================================== -->
+      
+<section id="contact" class="section-wrap contact-section">
+    <div class="bento-grid">
+
+        <!-- Tile 1: Studio Identity -->
+        <div class="bento-card bento-profile bracket-card">
+            <div class="bento-top-label">LET'S BUILD<br />TOGETHER</div>
+
+         
+
+            <div class="bento-monogram-box">
+                <span class="monogram-big">ARYA<span>.</span></span>
+                <span class="monogram-sub">PUNE, INDIA · WORKING GLOBALLY</span>
+            </div>
+        </div>
+
+        <!-- Tile 2: Email Contact -->
+        <div class="bento-card bento-email">
+            
+   <div class="bento-name">
+                ARYA FREELANCERS
+            </div>
+        </div>
+
+        <!-- Tile 3: Social & Professional Profiles -->
+        <div class="bento-card bento-linkedin">
+
+            <div class="profiles-heading">
+                <span class="mono">CONNECT WITH US</span>
+            </div>
+
+            <div class="coding-profiles">
+
+                <a href="https://www.linkedin.com/in/laxmangaidhankar/"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+
+                <a href="https://github.com/laxmangaidhankar"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a href="https://x.com/YOUR_USERNAME"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+    
+        </div>
+
+        <!-- Tile 4: Selected Work & Quick Links -->
+      
+<!-- Tile 5: Quick Project Inquiry -->
+<div class="bento-card bento-inquiry">
+
+    <div class="inquiry-heading">
+        <span class="mono">HAVE A PROJECT IN MIND?</span>
+        <i class="fa-regular fa-paper-plane"></i>
+    </div>
+
+    <form action="https://formsubmit.co/laxmangaidhankar44@gmail.com"
+          method="POST">
+
+        <input type="hidden" name="_subject"
+               value="New Project Inquiry - Arya Freelancers">
+
+        <input type="hidden" name="_captcha" value="true">
+
+        <input type="text"
+               name="name"
+               placeholder="Your name"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Your email address"
+               required>
+
+        <select name="project_type" required>
+            <option value="" disabled selected>Project type</option>
+            <option>Website Development</option>
+            <option>Full-Stack Application</option>
+            <option>Backend / API Development</option>
+            <option>Dashboard / Admin Panel</option>
+            <option>Other</option>
+        </select>
+
+        <textarea name="message"
+                  placeholder="Tell me briefly about your idea..."
+                  rows="2"
+                  required></textarea>
+
+        <button type="submit" class="inquiry-submit">
+            SEND INQUIRY
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </button>
+
+    </form>
+</div>
+
+
+        <!-- Tile 5: Studio Values -->
+        <div class="bento-card bento-qr">
+
+            <div class="dot-matrix" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="qr-meta">
+                <span class="mono">BUILT WITH PURPOSE</span>
+                <span>Thoughtful Engineering</span>
+                <span>Scalable Solutions</span>
+                <span>Quality Over Shortcuts</span>
+            </div>
+        </div>
+
+        <!-- Tile 6: Closing CTA -->
+        <div class="bento-card bento-tagline">
+
+            <span class="brand-mark">ARYA<span>.</span></span>
+
+            <p>
+                Have an idea? Let's turn it into<br />
+                something real.
+            </p>
+
+            <a href="mailto:laxmangaidhankar44@gmail.com?subject=Let's%20Build%20Something"
+               class="btn-mono-solid sm">
+                START A PROJECT ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mini-footer">
+        <span>
+            &copy; <span id="year"></span>
+            Arya Freelancers · Led by Laxman Gaidhankar
+        </span>
+
+        <span class="mono">DESIGNED &amp; BUILT WITH PURPOSE.</span>
+    </footer>
+</section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast-popup" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
