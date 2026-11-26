@@ -158,3 +158,57 @@ document.addEventListener('DOMContentLoaded', () => {
         yearEl.textContent = new Date().getFullYear();
     }
 });
+
+
+// 7. Project Inquiry Form Submission
+const inquiryForm = document.getElementById('projectInquiry');
+
+if (inquiryForm) {
+    inquiryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const button = inquiryForm.querySelector('.inquiry-submit');
+        const buttonText = button.querySelector('span');
+        const status = document.getElementById('formStatus');
+
+        button.disabled = true;
+        buttonText.textContent = 'SENDING...';
+
+        status.textContent = '';
+        status.className = 'form-status';
+
+        try {
+            const response = await fetch(inquiryForm.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(
+                    Object.fromEntries(new FormData(inquiryForm))
+                )
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success !== true && result.success !== 'true') {
+                throw new Error('Submission failed');
+            }
+
+            inquiryForm.reset();
+
+            status.textContent = '✓ Your form is submitted. Thank you!';
+            status.classList.add('success');
+
+        } catch (error) {
+            status.textContent = 'Unable to submit. Please try again.';
+            status.classList.add('error');
+
+            console.error('Inquiry submission error:', error);
+
+        } finally {
+            button.disabled = false;
+            buttonText.textContent = 'SEND INQUIRY';
+        }
+    });
+}

@@ -1611,7 +1611,28 @@ a {
 }
 
 
+.form-status.success {
+    display: block;
+    color: var(--text-primary);
+    font-size: 11px;
+    margin-top: 4px;
+}
 
+.form-status {
+    display: none;
+    font-size: 11px;
+    margin: 4px 0 0;
+}
+
+.form-status.success {
+    display: block;
+    color: #16a34a;
+}
+
+.form-status.error {
+    display: block;
+    color: #dc4444;
+}
 
 
 

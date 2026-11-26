@@ -731,7 +731,7 @@
         <i class="fa-regular fa-paper-plane"></i>
     </div>
 
-    <form action="https://formsubmit.co/laxmangaidhankar44@gmail.com"
+    <form id="projectInquiry" action="https://formsubmit.co/ajax/laxmangaidhankar44@gmail.com"
           method="POST">
 
         <input type="hidden" name="_subject"
@@ -763,11 +763,12 @@
                   rows="2"
                   required></textarea>
 
-        <button type="submit" class="inquiry-submit">
-            SEND INQUIRY
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </button>
+       <button type="submit" class="inquiry-submit" id="inquiryBtn">
+    <span>SEND INQUIRY</span>
+    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</button>
 
+<p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
     </form>
 </div>
 
