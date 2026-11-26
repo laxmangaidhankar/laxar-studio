@@ -1665,6 +1665,28 @@ a {
 }
 
 
+.form-status {
+    display: none;
+    font-size: 11px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.form-status.success {
+    display: block;
+    color: #16a34a;
+}
+
+.form-status.error {
+    display: block;
+    color: #dc4444;
+}
+
+.inquiry-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */

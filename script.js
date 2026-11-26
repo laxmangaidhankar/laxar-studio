@@ -159,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 // Project Inquiry Form
+
 const inquiryForm = document.getElementById('projectInquiry');
 
 if (inquiryForm) {
@@ -180,17 +181,27 @@ if (inquiryForm) {
             return;
         }
 
+        // Prevent duplicate submissions
+        if (button.disabled) return;
+
+        const formData = new FormData(inquiryForm);
+
+        // Immediately show success message
+        status.textContent = '✓ Your form is submitted. Thank you!';
+        status.className = 'form-status success';
+
+        // Reset form immediately
+        inquiryForm.reset();
+
         button.disabled = true;
         buttonText.textContent = 'SENDING...';
 
-        status.textContent = '';
-        status.className = 'form-status';
-
+        // Send email in the background
         try {
             const response = await fetch(inquiryForm.action, {
                 method: 'POST',
                 body: JSON.stringify(
-                    Object.fromEntries(new FormData(inquiryForm))
+                    Object.fromEntries(formData.entries())
                 ),
                 headers: {
                     'Content-Type': 'application/json',
@@ -200,23 +211,30 @@ if (inquiryForm) {
 
             const result = await response.json();
 
-            if (!response.ok || result.success !== true && result.success !== 'true') {
-                throw new Error('Submission failed');
+            if (!response.ok ||
+                (result.success !== true && result.success !== 'true')) {
+                throw new Error('Email submission failed');
             }
 
-            inquiryForm.reset();
-
-            status.textContent = '✓ Your form is submitted. Thank you!';
-            status.className = 'form-status success';
+            // Email submission confirmed
+            buttonText.textContent = 'SENT ✓';
 
         } catch (error) {
-            status.textContent = 'Something went wrong. Please try again.';
+            console.error('Form submission error:', error);
+
+            // Correct the optimistic message if sending fails
+            status.textContent =
+                '⚠ Your message could not be sent. Please try again.';
             status.className = 'form-status error';
-            console.error(error);
+
+            buttonText.textContent = 'SEND INQUIRY';
 
         } finally {
             button.disabled = false;
-            buttonText.textContent = 'SEND INQUIRY';
+
+            if (buttonText.textContent === 'SENDING...') {
+                buttonText.textContent = 'SEND INQUIRY';
+            }
         }
     });
 }
